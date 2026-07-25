@@ -1,1 +1,33 @@
+name: CoinEX vs DEX Arbitrage Scan
 
+on:
+  schedule:
+    # Har 15 minute mein chalega (GitHub ka minimum interval ~5 min hai,
+    # par actual delay 15-30 min tak ho sakta hai load ke hisaab se)
+    - cron: '*/15 * * * *'
+  workflow_dispatch: {}   # Manually "Run workflow" button se bhi chala sakte ho
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12   # Job zyada der na atke, isliye hard limit
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run arbitrage scan
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GAP_THRESHOLD_PERCENT: '2.0'
+          MIN_VOLUME_USD: '10000'
+          MAX_TOKENS_PER_RUN: '150'
+        run: python coinex_dex_arbitrage_bot.py
