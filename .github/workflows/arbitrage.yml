@@ -27,7 +27,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          GAP_THRESHOLD_PERCENT: '2.0'
+          GAP_THRESHOLD_PERCENT: '0.5'
           MIN_VOLUME_USD: '10000'
           MAX_TOKENS_PER_RUN: '150'
         run: python coinex_dex_arbitrage_bot.py
